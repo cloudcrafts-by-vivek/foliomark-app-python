@@ -1,0 +1,6 @@
+{
+  "name": "FolioMark",
+  "description": "Precision document summarization and structured Markdown report studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
