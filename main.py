@@ -1,6 +1,7 @@
 import os
 import json
 import sys
+from datetime import datetime, timezone
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import JSONResponse
@@ -237,7 +238,7 @@ async def summarize(
             "depth": depth,
             "focus": focus,
             "customInstructions": customInstructions or None,
-            "generatedAt": os.popen("date -u +%Y-%m-%dT%H:%M:%SZ").read().strip()
+            "generatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         }
 
         return {"data": parsed_data, "source": source_meta}
